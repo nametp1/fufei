@@ -266,10 +266,6 @@ tr.row-total td{font-weight:700;background:#F4FBFC;border-top:2px solid var(--pr
 .dict-cap-row .dc-perm{flex:1;min-width:0;font-family:ui-monospace,Menlo,monospace}
 .dict-cap-row .dc-type{width:104px;flex-shrink:0}
 .dict-order{display:inline-block;min-width:18px;padding:0 4px;text-align:center;font-size:11px;color:var(--text-muted);background:var(--bg-page);border:1px solid var(--border);border-radius:4px;margin-right:6px}
-.cat-mgr-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-.cat-mgr-row .cm-order{width:90px;flex-shrink:0}
-.cat-mgr-row .cm-name{flex:1;min-width:0}
-.cat-mgr-row .btn{flex-shrink:0}
 .form-input:disabled{background:var(--bg-page);color:var(--text-muted);cursor:not-allowed}
 .dc-pf input[type="checkbox"]{width:14px;height:14px;accent-color:var(--primary);margin:0;cursor:pointer}
 /* 权限类型 / 平台标签 */
@@ -337,43 +333,6 @@ tr.row-total td{font-weight:700;background:#F4FBFC;border-top:2px solid var(--pr
 #panel-reportperm .ms-menu.open{display:block}
 #panel-reportperm .ms-item{display:flex;align-items:center;gap:8px;padding:6px 8px;font-size:13px;border-radius:6px;cursor:pointer}
 #panel-reportperm .ms-item:hover{background:var(--bg-page)}
-</style>
-<style>
-#cat-mgr-modal .cat-block{border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:var(--bg-card)}
-#cat-mgr-modal .cat-block-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-#cat-mgr-modal .cat-block-title{font-size:12.5px;font-weight:600;color:var(--text-secondary)}
-#cat-mgr-modal .cat-name-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
-#cat-mgr-modal .cat-name-cell{display:flex;align-items:center;gap:6px}
-#cat-mgr-modal .cat-name-cell span{width:82px;flex-shrink:0;font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cat-mgr-modal .cat-name-cell input{height:28px;font-size:12.5px}
-</style>
-<style>
-#cat-mgr-modal .modal-body{overflow:hidden}
-#cat-mgr-modal .cat-scroll{max-height:calc(60vh - 40px);overflow-y:auto;padding:2px 6px 10px 2px;margin:-2px -6px 0 -2px;scrollbar-width:thin}
-#cat-mgr-modal .cat-scroll::-webkit-scrollbar{width:6px}
-#cat-mgr-modal .cat-scroll::-webkit-scrollbar-thumb{background:#D8DEE9;border-radius:3px}
-#cat-mgr-modal .cat-scroll::-webkit-scrollbar-thumb:hover{background:#C3CBD9}
-#cat-mgr-modal .cat-block{background:#FFF;border:1px solid #E8ECF3;border-radius:12px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:box-shadow .18s,border-color .18s}
-#cat-mgr-modal .cat-block:hover{border-color:#F3C6C6;box-shadow:0 4px 14px rgba(41,190,206,.07)}
-#cat-mgr-modal .cat-block-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-#cat-mgr-modal .cat-idx{width:22px;height:22px;border-radius:50%;background:rgba(41,190,206,.08);color:#24839B;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-#cat-mgr-modal .cat-head-main{flex:1;min-width:0}
-#cat-mgr-modal .cat-head-title{font-size:14px;font-weight:600;color:#2A4266;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cat-mgr-modal .cat-head-sub{font-size:11px;color:#94A3B8;margin-top:2px}
-#cat-mgr-modal .cat-link{border:none;background:none;font-family:inherit;font-size:12px;color:#24839B;cursor:pointer;padding:3px 8px;border-radius:6px;white-space:nowrap}
-#cat-mgr-modal .cat-link:hover{background:rgba(41,190,206,.07)}
-#cat-mgr-modal .cat-del{border:none;background:none;font-family:inherit;font-size:12px;color:#94A3B8;cursor:pointer;padding:3px 8px;border-radius:6px}
-#cat-mgr-modal .cat-del:hover{color:#24839B;background:rgba(41,190,206,.07)}
-#cat-mgr-modal .cat-name-cell{display:flex;align-items:center;gap:8px}
-#cat-mgr-modal .cat-name-cell span{width:78px;flex-shrink:0;font-size:11px;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cat-mgr-modal .cat-name-cell input{height:30px;font-size:12.5px;border-radius:6px;border-color:#E2E8F0}
-#cat-mgr-modal .cat-name-cell input:focus{border-color:#24839B;box-shadow:0 0 0 3px rgba(41,190,206,.07)}
-#cat-mgr-modal .cat-name-main{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
-#cat-mgr-modal .cat-extra{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px;padding-top:10px;border-top:1px dashed #EEF1F6}
-#cat-mgr-modal .cat-extra.hide{display:none}
-#cat-mgr-modal .cat-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:40px;margin-top:12px;border:1px dashed #CBD5E1;border-radius:10px;background:#FAFBFD;color:#64748B;font-family:inherit;font-size:13px;cursor:pointer;transition:.15s}
-#cat-mgr-modal .cat-add:hover{border-color:#24839B;color:#24839B;background:rgba(41,190,206,.03)}
-#cat-mgr-modal .cat-empty{text-align:center;padding:28px 0;font-size:12.5px;color:#94A3B8}
 </style>
 <style>
 #panel-reportperm .mod-name{font-size:13.5px;font-weight:600;color:var(--text-primary);line-height:1.4}
@@ -632,22 +591,12 @@ tr.row-total td{font-weight:700;background:#F4FBFC;border-top:2px solid var(--pr
       <div class="card">
         <div class="card-header">
           <span class="card-title">订阅权限</span>
-          <div style="display:flex;gap:8px">
-            <button class="btn btn-sm btn-outline" onclick="openCatMgr()">分类管理</button>
-            <button class="btn btn-sm btn-primary" onclick="openModuleEdit()">+ 新增模块</button>
-          </div>
         </div>
         <div class="card-body">
           <div class="filter-bar" style="margin-bottom:12px">
             <div class="filter-item">
               <div class="filter-label">模块名称</div>
               <input class="filter-input" id="rp-kw" placeholder="输入模块名称 / key" style="width:190px" oninput="renderReportPerm()">
-            </div>
-            <div class="filter-item">
-              <div class="filter-label">分类</div>
-              <select class="filter-select" id="rp-cat" onchange="renderReportPerm()">
-                <option value="">全部分类</option>
-              </select>
             </div>
             <div class="filter-item">
               <div class="filter-label">订阅版本</div>
@@ -666,7 +615,6 @@ tr.row-total td{font-weight:700;background:#F4FBFC;border-top:2px solid var(--pr
                 <tr>
                   <th>模块名称</th>
                   <th style="width:180px">模块权限key</th>
-                  <th style="width:120px">分类</th>
                   <th style="width:240px">所对应版本</th>
                   <th style="width:110px">是否启用</th>
                   <th style="width:130px">操作</th>
@@ -894,29 +842,6 @@ tr.row-total td{font-weight:700;background:#F4FBFC;border-top:2px solid var(--pr
   </div>
 </div>
 
-<!-- 分类管理弹窗 -->
-<div class="modal-overlay" id="category-modal">
-  <div class="modal" style="width:520px" role="dialog" aria-modal="true">
-    <div class="modal-header">
-      <div>
-        <span class="modal-title">分类管理</span>
-        <div style="font-size:12px;color:var(--text-muted);margin-top:2px">简体中文为必填，其余语言留空则回退显示简体中文</div>
-      </div>
-      <button class="modal-close" onclick="closeModal('category-modal')" aria-label="关闭">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="modal-body">
-      <div id="cat-mgr-list"></div>
-      <button type="button" class="btn btn-sm btn-outline" style="margin-top:8px" onclick="addCatMgrRow()">+ 添加分类</button>
-    </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-outline" onclick="closeModal('category-modal')">取消</button>
-      <button type="button" class="btn btn-primary" onclick="saveCategoryMgr()">保存</button>
-    </div>
-  </div>
-</div>
-
 <!-- 功能分组弹窗 -->
 <div class="modal-overlay" id="comp-dict-modal">
   <div class="modal" style="width:700px" role="dialog" aria-modal="true">
@@ -1000,30 +925,6 @@ tr.row-total td{font-weight:700;background:#F4FBFC;border-top:2px solid var(--pr
     <div class="modal-footer">
       <button class="btn btn-outline" onclick="closeModal('fleet-report-modal')">取消</button>
       <button class="btn btn-primary" onclick="saveFleetReports()">保存</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="cat-mgr-modal">
-  <div class="modal" style="width:560px" role="dialog" aria-modal="true">
-    <div class="modal-header">
-      <span class="modal-title">分类管理</span>
-      <button class="modal-close" onclick="closeModal('cat-mgr-modal')" aria-label="关闭">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="modal-body">
-      <div class="cat-scroll">
-        <div id="module-cat-list"></div>
-      </div>
-      <button type="button" class="cat-add" onclick="addCatRow()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        添加分类
-      </button>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-outline" onclick="closeModal('cat-mgr-modal')">取消</button>
-      <button class="btn btn-primary" onclick="saveCats()">保存</button>
     </div>
   </div>
 </div>
@@ -1687,56 +1588,6 @@ function fillDictCatSelect(selectedKey) {
   sel.innerHTML = COMP_TREE.map(function(g) { return '<option value="' + g.key + '">' + g.name + '</option>'; }).join('');
   sel.value = selectedKey && sel.querySelector('option[value="' + selectedKey + '"]') ? selectedKey : (COMP_TREE.length ? COMP_TREE[0].key : '');
 }
-function addCatMgrRow(key, order, name) {
-  var list = document.getElementById('cat-mgr-list');
-  var row = document.createElement('div');
-  row.className = 'cat-mgr-row';
-  if (key) row.setAttribute('data-key', key);
-  row.innerHTML = '<input type="number" class="form-input cm-order" min="1" step="1" placeholder="序号" value="' + (order || '') + '">'
-    + '<input type="text" class="form-input cm-name" placeholder="分类名称" value="' + (name || '') + '">'
-    + '<button type="button" class="btn btn-sm btn-outline" onclick="this.closest(\'.cat-mgr-row\').remove()">删除</button>';
-  list.appendChild(row);
-}
-
-function saveCategoryMgr() {
-  var rows = document.querySelectorAll('#cat-mgr-list .cat-mgr-row');
-  var names = {}, orders = {}, cats = [];
-  for (var i = 0; i < rows.length; i++) {
-    var row = rows[i];
-    var name = row.querySelector('.cm-name').value.trim();
-    var order = parseInt(row.querySelector('.cm-order').value, 10);
-    var key = row.getAttribute('data-key') || '';
-    if (!name) { showToast('请填写全部分类名称'); return; }
-    if (isNaN(order) || order < 1) { showToast('序号需为大于 0 的整数'); return; }
-    if (names[name]) { showToast('分类名称重复：' + name); return; }
-    if (orders[order]) { showToast('序号重复：' + order); return; }
-    names[name] = 1; orders[order] = 1;
-    cats.push({ key: key, name: name, order: order });
-  }
-  /* 删除安全校验：分类下有组件时不允许删除 */
-  var keepKeys = {};
-  cats.forEach(function(c) { if (c.key) keepKeys[c.key] = 1; });
-  for (var j = COMP_TREE.length - 1; j >= 0; j--) {
-    var g = COMP_TREE[j];
-    if (!keepKeys[g.key] && (g.children || []).length) {
-      showToast('分类「' + g.name + '」下存在组件，无法删除'); return;
-    }
-  }
-  /* 应用变更：删、改、增 */
-  for (var k = COMP_TREE.length - 1; k >= 0; k--) {
-    if (!keepKeys[COMP_TREE[k].key]) COMP_TREE.splice(k, 1);
-  }
-  cats.forEach(function(c) {
-    var exist = null;
-    COMP_TREE.forEach(function(g) { if (g.key === c.key) exist = g; });
-    if (exist) { exist.name = c.name; exist.order = c.order; }
-    else COMP_TREE.push({ key: 'grp_' + Date.now() + '_' + Math.floor(Math.random() * 1000), name: c.name, order: c.order, children: [] });
-  });
-  sortCompTree();
-  closeModal('category-modal');
-  renderCompDict(); renderCompTree();
-  showToast('分类已保存');
-}
 
 function capTypeOptions(v) {
   v = v || 'menu';
@@ -1857,8 +1708,8 @@ document.addEventListener('keydown',function(e){
 
 /* ==================== 订阅权限（功能模块级 · 多选版本） ==================== */
 var MODULE_PERMS = [
-  { key:'fleet_report', name:'机群报表', cat:'数据分析',   cap:'机群汇总、多设备对比、机群导出', ranks:[1,2], status:'on' },
-  { key:'attendance',   name:'考勤管理', cat:'人员与考勤', cap:'打卡、台班统计、考勤报表',       ranks:[1],   status:'off' }
+  { key:'fleet_report', name:'机群报表', cap:'机群汇总、多设备对比、机群导出', ranks:[1,2], status:'on' },
+  { key:'attendance',   name:'考勤管理', cap:'打卡、台班统计、考勤报表',       ranks:[1],   status:'off' }
 ];
 
 var PLAN_NAMES = ['免费版', '专业版', '企业版'];
@@ -1887,17 +1738,6 @@ function rpSave() {
   try { localStorage.setItem('SanVIST_module_permissions_v2', JSON.stringify(out)); } catch (e) {}
 }
 
-function rpInitFilters() {
-  var sel = document.getElementById('rp-cat');
-  if (!sel || sel.dataset.ready) return;
-  catLoad();
-  CATEGORIES.forEach(function (c) {
-    var n = catName(c);
-    var o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o);
-  });
-  sel.dataset.ready = '1';
-}
-
 /* 所对应版本：只读展示 */
 function rpRanksText(m) {
   var picked = (m.ranks || []).slice().sort();
@@ -1911,16 +1751,13 @@ function rpRanksText(m) {
   document.querySelectorAll('.ms-menu.open').forEach(function (x) { x.classList.remove('open'); });
 });
 function renderReportPerm() {
-  rpInitFilters();
   var tbody = document.getElementById('rp-tbody');
   if (!tbody) return;
   var kw = (document.getElementById('rp-kw').value || '').trim().toLowerCase();
-  var cat = document.getElementById('rp-cat').value;
   var rank = document.getElementById('rp-rank').value;
 
   var rows = MODULE_PERMS.filter(function (m) {
     if (kw && (m.name.toLowerCase().indexOf(kw) < 0 && m.key.toLowerCase().indexOf(kw) < 0)) return false;
-    if (cat && m.cat !== cat) return false;
     if (rank !== '' && (m.ranks || []).indexOf(Number(rank)) < 0) return false;
     return true;
   });
@@ -1930,7 +1767,6 @@ function renderReportPerm() {
     return '<tr>'
       + '<td><div class="mod-name">' + (m.name || '未命名模块') + '</div></td>'
       + '<td><span class="mod-key">' + (m.key || '—') + '</span></td>'
-      + '<td>' + m.cat + '</td>'
       + '<td>' + rpRanksText(m) + '</td>'
       + '<td>' + (on ? '<span class="tag tag-success">启用</span>' : '<span class="tag tag-default">停用</span>') + '</td>'
       + '<td><div class="td-actions">'
@@ -1939,199 +1775,10 @@ function renderReportPerm() {
       + '<button class="btn btn-sm btn-outline" style="color:var(--error)" onclick="rpDeleteModule(\'' + m.key + '\')">删除</button>'
       + '</div></td>'
       + '</tr>';
-  }).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:32px 0">无匹配模块</td></tr>';
+  }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:32px 0">无匹配模块</td></tr>';
 }
 
-/* ===== 分类管理（16 语言名称） ===== */
-var CATEGORIES = [];          /* [{ zh:'数据分析', en:'Data Analysis', ... }] */
-var CAT_MGR_OLD = [];         /* 保存时的旧简体名快照，用于同步模块分类 */
 
-function catName(c) {
-  if (!c) return '';
-  if (typeof c === 'string') return c;
-  return c.zh || c.tw || c.en || '';
-}
-
-function catNormalize(c) {
-  if (typeof c === 'string') return { zh: c };
-  return c || {};
-}
-
-function catLoad() {
-  var set = [];
-  MODULE_PERMS.forEach(function (m) {
-    if (m.cat && !set.some(function (x) { return catName(x) === m.cat; })) set.push({ zh: m.cat });
-  });
-  CATEGORIES = set;
-  try {
-    var raw = localStorage.getItem('SanVIST_module_categories');
-    if (!raw) return;
-    var arr = JSON.parse(raw);
-    if (Array.isArray(arr) && arr.length) CATEGORIES = arr.map(catNormalize);
-  } catch (e) {}
-}
-
-function catSave() {
-  try { localStorage.setItem('SanVIST_module_categories', JSON.stringify(CATEGORIES)); } catch (e) {}
-}
-
-function catFillSelect() {
-  var sel = document.getElementById('rp-category');
-  if (!sel) return;
-  sel.innerHTML = CATEGORIES.map(function (c) {
-    var n = catName(c);
-    return '<option value="' + n + '">' + n + '</option>';
-  }).join('');
-}
-
-function catRebuildFilter() {
-  var sel = document.getElementById('rp-cat');
-  if (!sel) return;
-  var cur = sel.value;
-  sel.innerHTML = '<option value="">全部分类</option>' + CATEGORIES.map(function (c) {
-    var n = catName(c);
-    return '<option value="' + n + '">' + n + '</option>';
-  }).join('');
-  if (CATEGORIES.some(function (c) { return catName(c) === cur; })) sel.value = cur;
-  sel.dataset.ready = '1';
-}
-
-function openCatMgr() {
-  catLoad();
-  CAT_MGR_OLD = CATEGORIES.map(function (c) { return catName(c); });
-  renderCatMgr(CATEGORIES.map(function (c) { return Object.assign({}, c); }));
-  openModal('cat-mgr-modal');
-}
-
-function catFilledCount(c) {
-  return NAME_LANGS.filter(function (l) { return c[l.code]; }).length;
-}
-
-function renderCatMgr(list) {
-  var box = document.getElementById('module-cat-list');
-  if (!box) return;
-  if (!list.length) {
-    box.innerHTML = '<div class="cat-empty">暂无分类，点击下方「添加分类」</div>';
-    return;
-  }
-  box.innerHTML = list.map(function (c, i) {
-    var main = ['zh', 'tw'].map(function (code) { return catCell(c, code); }).join('');
-    var extra = NAME_LANGS.filter(function (l) { return ['zh', 'tw'].indexOf(l.code) < 0; })
-      .map(function (l) { return catCell(c, l.code); }).join('');
-    return '<div class="cat-block">'
-      + '<div class="cat-block-head">'
-      + '<span class="cat-idx">' + (i + 1) + '</span>'
-      + '<div class="cat-head-main">'
-      + '<div class="cat-head-title" data-title>分类 ' + (i + 1) + '</div>'
-      + '<div class="cat-head-sub" data-sub>已填 ' + catFilledCount(c) + ' / ' + NAME_LANGS.length + ' 种语言</div>'
-      + '</div>'
-      + '<button type="button" class="cat-link" data-toggle onclick="catToggleExtra(this)">其他语言 ▾</button>'
-      + '<button type="button" class="cat-del" onclick="this.closest(\'.cat-block\').remove()">删除</button>'
-      + '</div>'
-      + '<div class="cat-name-main">' + main + '</div>'
-      + '<div class="cat-extra hide">' + extra + '</div>'
-      + '</div>';
-  }).join('');
-
-  box.querySelectorAll('.cat-block').forEach(catBindEvents);
-}
-
-function catCell(c, code) {
-  var lang = NAME_LANGS.filter(function (l) { return l.code === code; })[0] || { code: code, label: code };
-  var v = c[code] || '';
-  return '<div class="cat-name-cell"><span title="' + lang.label + '">' + lang.label + '</span>'
-    + '<input class="form-input" data-code="' + code + '" value="' + String(v).replace(/"/g, '&quot;') + '" placeholder="' + lang.label + '"></div>';
-}
-
-function catBindEvents(blk) {
-  blk.querySelectorAll('input[data-code]').forEach(function (inp) {
-    inp.addEventListener('input', function () {
-      var title = blk.querySelector('[data-title]');
-      var sub = blk.querySelector('[data-sub]');
-      var zh = blk.querySelector('input[data-code="zh"]');
-      if (title) title.textContent = (zh && zh.value.trim()) || '未命名分类';
-      if (sub) {
-        var n = 0;
-        blk.querySelectorAll('input[data-code]').forEach(function (x) { if (x.value.trim()) n++; });
-        sub.textContent = '已填 ' + n + ' / ' + NAME_LANGS.length + ' 种语言';
-      }
-    });
-  });
-  var zh = blk.querySelector('input[data-code="zh"]');
-  var title = blk.querySelector('[data-title]');
-  if (zh && title) title.textContent = zh.value.trim() || '未命名分类';
-}
-
-function catToggleExtra(btn) {
-  var blk = btn.closest('.cat-block');
-  var extra = blk.querySelector('.cat-extra');
-  var hidden = extra.classList.toggle('hide');
-  btn.textContent = hidden ? '其他语言 ▾' : '收起 ▴';
-}
-
-function addCatRow() {
-  var box = document.getElementById('module-cat-list');
-  if (!box) return;
-  var empty = box.querySelector('.cat-empty');
-  if (empty) box.innerHTML = '';
-  var idx = box.querySelectorAll('.cat-block').length + 1;
-  var div = document.createElement('div');
-  div.className = 'cat-block';
-  var main = ['zh', 'tw'].map(function (code) { return catCell({}, code); }).join('');
-  var extra = NAME_LANGS.filter(function (l) { return ['zh', 'tw'].indexOf(l.code) < 0; })
-    .map(function (l) { return catCell({}, l.code); }).join('');
-  div.innerHTML = '<div class="cat-block-head">'
-    + '<span class="cat-idx">' + idx + '</span>'
-    + '<div class="cat-head-main">'
-    + '<div class="cat-head-title" data-title>未命名分类</div>'
-    + '<div class="cat-head-sub" data-sub>已填 0 / ' + NAME_LANGS.length + ' 种语言</div>'
-    + '</div>'
-    + '<button type="button" class="cat-link" onclick="catToggleExtra(this)">其他语言 ▾</button>'
-    + '<button type="button" class="cat-del" onclick="this.closest(\'.cat-block\').remove()">删除</button>'
-    + '</div>'
-    + '<div class="cat-name-main">' + main + '</div>'
-    + '<div class="cat-extra hide">' + extra + '</div>';
-  box.appendChild(div);
-  catBindEvents(div);
-  div.querySelector('input[data-code="zh"]').focus();
-}
-
-function saveCats() {
-  var blocks = document.querySelectorAll('#module-cat-list .cat-block');
-  var oldList = CAT_MGR_OLD.slice();
-  var list = [];
-  var err = '';
-
-  blocks.forEach(function (blk) {
-    var obj = {};
-    blk.querySelectorAll('input[data-code]').forEach(function (inp) {
-      var v = inp.value.trim();
-      if (v) obj[inp.dataset.code] = v;
-    });
-    if (!obj.zh) { err = '请至少填写每个分类的简体中文名称'; return; }
-    if (list.some(function (x) { return x.zh === obj.zh; })) { err = '分类名称「' + obj.zh + '」重复'; return; }
-    list.push(obj);
-  });
-
-  if (err) { showToast(err); return; }
-  if (!list.length) { showToast('请至少保留一个分类'); return; }
-
-  /* 同步模块上的分类名称（按旧简体名映射） */
-  MODULE_PERMS.forEach(function (m) {
-    var i = oldList.indexOf(m.cat);
-    if (i > -1 && list[i]) m.cat = list[i].zh;
-    if (!list.some(function (c) { return c.zh === m.cat; })) m.cat = list[0].zh;
-  });
-
-  CATEGORIES = list;
-  catSave();
-  rpSave();
-  catRebuildFilter();
-  catFillSelect();
-  closeModal('cat-mgr-modal');
-  renderReportPerm();
-  showToast('分类已保存');
-}
 
 /* ===== 机群报表：逐张报表的可用版本 ===== */
 var ATTENDANCE_REPORTS = [
@@ -2329,59 +1976,40 @@ function saveFleetReports() {
 var MOD_EDIT_KEY = null;
 
 function openModuleEdit(key) {
-  MOD_EDIT_KEY = key || null;
-  var m = key ? MODULE_PERMS.find(function (x) { return x.key === key; }) : null;
-  document.getElementById('rp-modal-title').textContent = m ? '编辑模块权限' : '新增模块';
-  document.getElementById('rp-name').value = m ? m.name : '';
-  document.getElementById('rp-key').value = m ? m.key : '';
-  document.getElementById('rp-key').disabled = false;
-  catFillSelect();
-  document.getElementById('rp-category').value = m ? m.cat : (CATEGORIES[0] || '');
-  document.getElementById('rp-status-sel').value = m ? (m.status || 'on') : 'on';
-  var ranks = m ? (m.ranks || []) : [1, 2];
-  var descEl = document.getElementById('rp-desc');
-  if (descEl) descEl.value = m ? (m.desc || '') : '';
-  var descs = (m && m.rankDesc) || {};
-  [0, 1, 2].forEach(function (i) {
-    var el = document.getElementById('rp-rank-' + i);
-    if (el) el.checked = ranks.indexOf(i) > -1;
-    var d = document.getElementById('rp-rank-desc-' + i);
-    if (d) d.value = descs[i] || '';
-  });
+  var sel = document.getElementById('rp-module-sel');
+  sel.innerHTML = MODULE_PERMS.map(function (x) {
+    return '<option value="' + x.key + '">' + x.name + '（' + x.key + '）</option>';
+  }).join('');
+  MOD_EDIT_KEY = key || (MODULE_PERMS[0] ? MODULE_PERMS[0].key : null);
+  document.getElementById('rp-modal-title').textContent = '编辑模块权限';
   document.getElementById('rp-err').style.display = 'none';
+  if (MOD_EDIT_KEY) sel.value = MOD_EDIT_KEY;
+  rpModuleSelChange();
   openModal('report-perm-modal');
 }
 
+/* 模块下拉联动：内置模块，选中即带出 key / 状态 / 描述 */
+function rpModuleSelChange() {
+  var v = document.getElementById('rp-module-sel').value;
+  var m = MODULE_PERMS.find(function (x) { return x.key === v; }) || null;
+  MOD_EDIT_KEY = m ? m.key : null;
+  document.getElementById('rp-name').value = m ? m.name : '';
+  document.getElementById('rp-key').value = m ? m.key : '';
+  document.getElementById('rp-key-hint').textContent = m
+    ? ('权限 key：' + m.key)
+    : '暂无可编辑模块';
+  document.getElementById('rp-status-sel').value = m ? (m.status || 'on') : 'on';
+  document.getElementById('rp-desc').value = m ? (m.desc || '') : '';
+}
+
 function saveReportPerm() {
-  var name = document.getElementById('rp-name').value.trim();
-  var key = document.getElementById('rp-key').value.trim();
   var err = document.getElementById('rp-err');
-  if (!name || !key) { err.textContent = '请填写模块名称与标识'; err.style.display = 'block'; return; }
-  if (MODULE_PERMS.some(function (x) { return x.key === key && x.key !== MOD_EDIT_KEY; })) {
-    err.textContent = '模块权限key已存在'; err.style.display = 'block'; return;
-  }
-
   var rec = MOD_EDIT_KEY ? MODULE_PERMS.find(function (x) { return x.key === MOD_EDIT_KEY; }) : null;
-  if (!rec) { rec = { key: key }; MODULE_PERMS.push(rec); }
-  if (MOD_EDIT_KEY) rec.key = key;
-  var ranks = [];
-  [0, 1, 2].forEach(function (i) {
-    var el = document.getElementById('rp-rank-' + i);
-    if (el && el.checked) ranks.push(i);
-  });
-  if (!ranks.length) { err.textContent = '请至少勾选一个版本'; err.style.display = 'block'; return; }
+  if (!rec) { err.textContent = '请选择模块'; err.style.display = 'block'; return; }
 
-  rec.name = name;
-  rec.cat = document.getElementById('rp-category').value.trim() || '其他';
-  rec.ranks = ranks;
   rec.desc = (document.getElementById('rp-desc').value || '').trim();
-  rec.rankDesc = {};
-  [0, 1, 2].forEach(function (i) {
-    var d = document.getElementById('rp-rank-desc-' + i);
-    var v = d ? d.value.trim() : '';
-    if (v) rec.rankDesc[i] = v;
-  });
   rec.status = document.getElementById('rp-status-sel').value;
+  err.style.display = 'none';
   rpSave(); closeModal('report-perm-modal'); renderReportPerm();
   showToast('已保存模块权限：' + rec.name);
 }
@@ -2422,42 +2050,19 @@ try { renderGlobalDiscountSummary(); } catch (e) { console.error('renderGlobalDi
       <button class="modal-close" onclick="closeModal('report-perm-modal')" aria-label="关闭">×</button>
     </div>
     <div class="modal-body">
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">模块名称 <span style="color:var(--error)">*</span></label>
-          <input class="form-input" id="rp-name" placeholder="如：考勤管理">
-        </div>
-        <div class="form-group">
-          <label class="form-label">模块权限key <span style="color:var(--error)">*</span></label>
-          <input class="form-input" id="rp-key" placeholder="如：attendance">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">分类</label>
-          <select class="form-input" id="rp-category"></select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">状态</label>
-          <select class="form-input" id="rp-status-sel">
-            <option value="on">启用</option>
-            <option value="off">停用</option>
-          </select>
-        </div>
+      <div class="form-group">
+        <label class="form-label">模块 <span style="color:var(--error)">*</span></label>
+        <select class="form-input" id="rp-module-sel" onchange="rpModuleSelChange()"></select>
+        <input type="hidden" id="rp-name">
+        <input type="hidden" id="rp-key">
+        <div class="form-hint" id="rp-key-hint"></div>
       </div>
       <div class="form-group">
-        <label class="form-label">所对应版本 <span style="color:var(--error)">*</span></label>
-        <div class="rank-opt-list">
-          <label class="rank-opt"><input type="checkbox" id="rp-rank-0">
-            <div><div class="rank-opt-name">免费版</div><input class="rank-opt-input" style="display:block;width:100%;box-sizing:border-box;height:32px;margin-top:6px;padding:0 8px;font-family:inherit;font-size:12px;color:#475569;background:#fff;border:1px solid #E8ECF3;border-radius:6px" id="rp-rank-desc-0" placeholder="所有用户可用，无需开通"></div>
-          </label>
-          <label class="rank-opt"><input type="checkbox" id="rp-rank-1">
-            <div><div class="rank-opt-name">专业版</div><input class="rank-opt-input" style="display:block;width:100%;box-sizing:border-box;height:32px;margin-top:6px;padding:0 8px;font-family:inherit;font-size:12px;color:#475569;background:#fff;border:1px solid #E8ECF3;border-radius:6px" id="rp-rank-desc-1" placeholder="开通专业版后可查看该模块"></div>
-          </label>
-          <label class="rank-opt"><input type="checkbox" id="rp-rank-2">
-            <div><div class="rank-opt-name">企业版</div><input class="rank-opt-input" style="display:block;width:100%;box-sizing:border-box;height:32px;margin-top:6px;padding:0 8px;font-family:inherit;font-size:12px;color:#475569;background:#fff;border:1px solid #E8ECF3;border-radius:6px" id="rp-rank-desc-2" placeholder="开通企业版后可查看，含全部模块"></div>
-          </label>
-        </div>
+        <label class="form-label">状态</label>
+        <select class="form-input" id="rp-status-sel">
+          <option value="on">启用</option>
+          <option value="off">停用</option>
+        </select>
       </div>
       <div class="form-group">
         <label class="form-label">描述</label>
