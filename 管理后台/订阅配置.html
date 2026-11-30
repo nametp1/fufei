@@ -515,7 +515,8 @@ tr.row-total td{font-weight:700;background:#F4FBFC;border-top:2px solid var(--pr
     <!-- Section Tabs -->
     <div class="section-tabs">
       <button class="section-tab active" onclick="switchSectionTab('component',this)">订阅管理</button>
-      <button class="section-tab" onclick="switchSectionTab('discount',this)">折扣配置</button>
+      <!-- 折扣配置 Tab 按需求整体隐藏，不显示 -->
+      <button class="section-tab" style="display:none" onclick="switchSectionTab('discount',this)">折扣配置</button>
       <button class="section-tab" onclick="switchSectionTab('reportperm',this)">订阅权限</button>
     </div>
 
@@ -545,10 +546,24 @@ tr.row-total td{font-weight:700;background:#F4FBFC;border-top:2px solid var(--pr
       </div>
     </div><!-- /panel-component -->
 
-    <!-- Tab 2: 折扣配置 -->
-    <div class="section-panel" id="panel-discount">
-      <!-- Card: 国家级折扣配置（全局折扣入口在卡片头部） -->
+    <!-- Tab 2: 折扣配置（整体隐藏，不显示；恢复时去掉 style） -->
+    <div class="section-panel" id="panel-discount" style="display:none">
+      <!-- 全局折扣配置（唯一保留的折扣配置入口） -->
       <div class="card">
+        <div class="card-header">
+          <span class="card-title">全局折扣配置</span>
+          <button class="btn btn-sm btn-primary" onclick="openGlobalDiscount()">配置</button>
+        </div>
+        <div class="card-body">
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.8">
+            所有国家/地区统一使用此折扣范围：用户下单时在该区间内随机取折扣；关闭随机折扣后按原价销售。
+          </div>
+          <div id="global-discount-summary" style="margin-top:10px;font-size:13px;color:var(--text-primary)"></div>
+        </div>
+      </div>
+
+      <!-- Card: 国家级折扣配置（按需求隐藏，不显示） -->
+      <div class="card" style="display:none">
         <div class="card-header">
           <span class="card-title">国家级折扣配置</span>
           <div style="display:flex;gap:8px">
@@ -1397,7 +1412,38 @@ function saveGlobalDiscount() {
     try { localStorage.setItem('SanVIST_global_discount', JSON.stringify(cfg)); } catch (e) {}
     closeModal('global-discount-modal');
     showToast(cfg.high === 0 ? '已保存：0 折，用户可免费使用' : '全局折扣配置已保存');
+    renderGlobalDiscountSummary();
   }
+}
+
+/* 全局折扣摘要：折扣配置页只展示这一项 */
+function renderGlobalDiscountSummary() {
+  var el = document.getElementById('global-discount-summary');
+  if (!el) return;
+  var cfg = { enabled: true, low: 8.0, high: 8.9 };
+  try {
+    var raw = localStorage.getItem('SanVIST_global_discount');
+    if (raw) {
+      var c = JSON.parse(raw) || {};
+      if (c.enabled === false) cfg.enabled = false;
+      if (c.low !== undefined && c.low !== null) cfg.low = Number(c.low);
+      if (c.high !== undefined && c.high !== null) cfg.high = Number(c.high);
+    }
+  } catch (e) {}
+  if (!cfg.enabled) {
+    el.innerHTML = '<span class="tag tag-default">随机折扣已关闭</span>'
+      + '<span style="margin-left:8px;color:var(--text-secondary)">全部国家按原价销售</span>';
+    return;
+  }
+  if (cfg.high <= 0) {
+    el.innerHTML = '<span class="tag tag-success">0 折</span>'
+      + '<span style="margin-left:8px;color:var(--text-secondary)">用户无需付费即可使用</span>';
+    return;
+  }
+  el.innerHTML = '<span style="color:var(--text-secondary)">当前折扣范围</span>'
+    + '<strong style="margin-left:8px;color:var(--primary)">'
+    + Number(cfg.low).toFixed(1) + ' 折 ~ ' + Number(cfg.high).toFixed(1) + ' 折</strong>'
+    + '<span style="margin-left:8px;color:var(--text-muted)">（区间内随机）</span>';
 }
 function toggleMultiSelect(btn) {
   var dd = btn.parentElement;
@@ -2364,6 +2410,7 @@ function confirmModuleDelete() {
 /* 初始化 */
 rpLoad();
 try { renderReportPerm(); } catch (e) { console.error('renderReportPerm:', e); }
+try { renderGlobalDiscountSummary(); } catch (e) { console.error('renderGlobalDiscountSummary:', e); }
 
 </script>
 

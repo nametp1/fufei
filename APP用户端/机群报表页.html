@@ -133,15 +133,17 @@
     .rc-body { flex: 1; min-width: 0; }
     /* 报表名 + 付费标识同一行，标题最多两行 */
     .rc-head { display: flex; align-items: flex-start; gap: 6px; }
-    .rc-head .rc-name { flex: 1; min-width: 0; }
+    /* 与 PC 端一致：版本标识紧跟报表名，而不是贴右边缘 */
+    .rc-head .rc-name { flex: 0 1 auto; min-width: 0; }
+    /* 版本标识：与 PC 端报表模版保持一致（纯文字小标签，无图标） */
     .rc-pay {
-        flex-shrink: 0; display: inline-flex; align-items: center; gap: 3px;
-        margin-top: 2px; padding: 1px 6px; border-radius: 4px;
-        font-size: 10px; font-weight: 600; line-height: 1.7;
+        flex-shrink: 0; display: inline-block;
+        margin-top: 2px; padding: 1px 6px; border-radius: 3px;
+        font-size: 10px; font-weight: 600; line-height: 1.2;
         color: #2F80ED; background: #EAF2FE; border: 1px solid #CFE0FB;
         white-space: nowrap;
     }
-    .rc-pay svg { width: 10px; height: 10px; }
+    .rc-pay.unlocked { color: #12B76A; background: #ECFDF3; border-color: #ABEFC6; }
     .rc-free {
         flex-shrink: 0; margin-top: 2px; padding: 1px 6px; border-radius: 4px;
         font-size: 10px; font-weight: 600; line-height: 1.7; white-space: nowrap;
@@ -204,11 +206,9 @@
     .pw-offer-head { display: flex; align-items: center; justify-content: space-between }
     .pw-offer-name { font-size: 13.5px; font-weight: 700; color: #161a2e }
     .pw-save-pill { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 100px; background: #E8F7EE; color: #1B9E4B }
-    .pw-offer-price { margin: 10px 0 4px; display: flex; align-items: baseline; gap: 3px }
-    .pw-offer-price .cur { font-size: 14px; font-weight: 600; color: #161a2e }
-    .pw-offer-price .num { font-size: 32px; font-weight: 700; letter-spacing: -.5px; color: #161a2e; font-family: "Helvetica Neue", Arial, sans-serif }
-    .pw-offer-price .per { font-size: 12.5px; color: #a7abb8 }
-    .pw-offer-price .strike { font-size: 12.5px; color: #a7abb8; text-decoration: line-through; margin-left: 6px }
+    /* 体验期：只讲时长与权益，不出现价格 / 金额 / 计费方式 */
+    .pw-period { margin: 10px 0 4px; display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #5a6472 }
+    .pw-period b { font-weight: 600; color: #161a2e }
     .pw-offer-note { font-size: 11.5px; color: #a7abb8 }
 
     .pw-feats { list-style: none; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px dashed #edeff3; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px }
@@ -223,21 +223,70 @@
     }
     .pw-cta:active { transform: scale(.98); box-shadow: 0 8px 20px rgba(47,128,237,.3) }
 
-    .pw-legal {
-      margin: 10px 0 0;
-      font-size: 11px;
-      line-height: 1.7;
-      color: #98A2B3;
-      text-align: center
-    }
-
-    .pw-legal a { color: #2F80ED; text-decoration: none }
-
     .pw-later {
         margin-top: 10px; padding: 6px 10px; border: none; background: none;
         font-family: inherit; font-size: 12.5px; color: #a7abb8; cursor: pointer;
     }
     .pw-later:hover { color: #5a6472 }
+
+    /* ================= 体验开通成功弹窗（无任何费用信息） ================= */
+    .trial-success-overlay {
+        position: fixed; inset: 0; z-index: 220;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(15,23,42,.45); backdrop-filter: blur(2px);
+        padding: 20px 16px; overflow-y: auto;
+        animation: pwFade .28s ease both;
+    }
+    .trial-success-overlay.hidden { display: none; }
+
+    .ts-card {
+        width: 100%; max-width: 400px; max-height: calc(100vh - 40px); overflow-y: auto;
+        background: #fff; border-radius: 20px; padding: 26px 20px 18px;
+        box-shadow: 0 20px 60px rgba(0,0,0,.28);
+        text-align: center;
+        animation: pwUp .35s cubic-bezier(.32,.72,0,1) both;
+    }
+    .ts-check {
+        width: 62px; height: 62px; margin: 2px auto 14px; border-radius: 50%;
+        background: linear-gradient(135deg,#34D399,#059669);
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 10px 24px rgba(16,185,129,.3);
+    }
+    .ts-check svg { width: 34px; height: 34px }
+    .ts-title { font-size: 19px; font-weight: 700; color: #161a2e; letter-spacing: -.2px }
+    .ts-sub { margin-top: 7px; font-size: 12.5px; color: #8b90a0; line-height: 1.65 }
+    .ts-sub b { color: #161a2e }
+
+    .ts-benefits {
+        margin-top: 18px; text-align: left; background: #fff;
+        border: 1px solid #EAECF0; border-radius: 14px; overflow: hidden;
+    }
+    .ts-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 14px }
+    .ts-row + .ts-row { border-top: 1px solid #F7F8FA }
+    .ts-label { font-size: 12.5px; color: #667085 }
+    .ts-value { font-size: 13px; font-weight: 500; color: #101828; font-variant-numeric: tabular-nums }
+    .ts-badge {
+        display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px;
+        border-radius: 999px; background: #ECFDF5; color: #059669; font-size: 11.5px; font-weight: 600;
+    }
+    .ts-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #10B981 }
+    .ts-tip {
+        padding: 10px 14px; border-top: 1px dashed #E4E7EC; text-align: left;
+        font-size: 11.5px; line-height: 1.65; color: #98A2B3; background: #FCFCFD;
+    }
+
+    .ts-cta {
+        width: 100%; margin-top: 16px; padding: 13px 0; border: none; border-radius: 12px;
+        font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer; color: #fff;
+        background: linear-gradient(90deg,#2F80ED,#6FA8F5);
+        transition: transform .15s, box-shadow .15s;
+    }
+    .ts-cta:active { transform: scale(.98); box-shadow: 0 8px 20px rgba(47,128,237,.3) }
+    .ts-later {
+        margin-top: 6px; padding: 8px; width: 100%; border: none; background: none;
+        font-family: inherit; font-size: 12.5px; color: #a7abb8; cursor: pointer;
+    }
+    .ts-later:hover { color: #5a6472 }
 
 </style>
 </head>
@@ -275,37 +324,54 @@
     <div class="screen" id="screen"></div>
 </div>
 
-<!-- ==================== 报表付费弹窗 ==================== -->
+<!-- ==================== 专业版体验开启弹窗（无价格 / 无金额 / 无交易动作） ==================== -->
 <div class="paywall-overlay hidden" id="report-paywall">
     <div class="pw-card">
         <div class="pw-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-            <span id="pw-badge-text">部分功能需开通</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.3 5.6.7-4.2 3.9 1.1 5.6L12 15.8 7.1 18.5l1.1-5.6L4 9l5.6-.7z"/></svg>
+            <span id="pw-badge-text">专业版体验</span>
         </div>
-        <div class="pw-title">开通订阅，解锁更多模块</div>
-        <div class="pw-desc">订阅包含部分报表、考勤等模块，开通后即可使用；基础功能不受影响。</div>
+        <div class="pw-title">开启专业版体验</div>
+        <div class="pw-desc">公测期间全部功能开放体验，专业版报表均可直接使用，基础功能不受影响。</div>
 
         <div class="pw-offer">
             <div class="pw-offer-head">
-                <span class="pw-offer-name" id="pw-offer-name">订阅权益</span>
-                <span class="pw-save-pill" id="pw-save-pill">限时免费</span>
+                <span class="pw-offer-name" id="pw-offer-name">体验权益</span>
+                <span class="pw-save-pill" id="pw-save-pill">公测开放</span>
             </div>
-            <div class="pw-offer-price">
-                <span class="cur" id="pw-cur" style="display:none">$</span><span class="num" id="pw-num">0</span><span class="per" id="pw-per"></span>
-                <span class="strike" id="pw-strike" style="display:none">$756</span>
-            </div>
-            <div class="pw-offer-note" id="pw-note">本次升级有效期 1 个月</div>
+            <div class="pw-period" id="pw-period">体验期 <b>30 天</b></div>
+            <div class="pw-offer-note" id="pw-note">体验期内功能与专业版一致，到期后回到基础版</div>
             <ul class="pw-feats">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>全部付费报表</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>考勤等增值模块</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>全部专业版报表</li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>历史区间与导出</li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>基础功能不受影响</li>
             </ul>
-            <button class="pw-cta" id="pw-cta" onclick="pwUpgrade()">升级</button>
+            <button class="pw-cta" id="pw-cta" onclick="activateTrial()">立即开启体验</button>
         </div>
 
-        <p class="pw-legal">订阅即表示你同意<a href="商业条款.html" target="_blank">《商业条款》</a>和<a href="用户协议.html" target="_blank">《用户协议》</a>，并授权我们保存你的付款方式并通过该方式扣款。</p>
         <button class="pw-later" onclick="closePaywall()">暂时关闭</button>
+    </div>
+</div>
+
+<!-- ==================== 体验开通成功弹窗（无任何费用明细） ==================== -->
+<div class="trial-success-overlay hidden" id="trial-success">
+    <div class="ts-card">
+        <div class="ts-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="ts-title">体验已开启</div>
+        <div class="ts-sub">您的<b>专业版</b>体验资格已生效</div>
+
+        <div class="ts-benefits">
+            <div class="ts-row"><span class="ts-label">体验版本</span><span class="ts-value">专业版</span></div>
+            <div class="ts-row"><span class="ts-label">生效日期</span><span class="ts-value" id="ts-start">—</span></div>
+            <div class="ts-row"><span class="ts-label">有效期至</span><span class="ts-value" id="ts-end">—</span></div>
+            <div class="ts-row"><span class="ts-label">当前状态</span><span class="ts-value"><span class="ts-badge">生效中</span></span></div>
+            <div class="ts-tip">体验期内可使用全部专业版功能；到期后自动回到基础版，基础功能始终可用。</div>
+        </div>
+
+        <button class="ts-cta" onclick="closeTrialSuccess()">开始使用</button>
+        <button class="ts-later" onclick="location.href='我的订阅管理页.html'">查看我的权益</button>
     </div>
 </div>
 
@@ -399,21 +465,22 @@ function rep2match(r, kw) {
 
 /* ==================== 渲染：报表清单（平铺，无分类） ==================== */
 
-/* ===== 报表级开通状态（localStorage 记忆，key + 口径 唯一） ===== */
+/* ===== 报表级开通状态（仅当前页面内有效，刷新即重置，不做任何持久化） ===== */
+var unlockedReports = [];
 function getUnlockedReports() {
-    try {
-        var list = JSON.parse(localStorage.getItem('SanVIST_unlocked_reports') || '[]');
-        return Array.isArray(list) ? list : [];
-    } catch (e) { return []; }
+    return unlockedReports;
 }
 function isUnlocked(rid) {
-    return !!rid && getUnlockedReports().indexOf(rid) > -1;
+    return !!rid && unlockedReports.indexOf(rid) > -1;
 }
+function unlockAllReports() {
+    PAID_REPORTS.forEach(function (rid) {
+        if (unlockedReports.indexOf(rid) < 0) unlockedReports.push(rid);
+    });
+}
+
 function unlockReport(rid) {
-    if (!rid) return;
-    var list = getUnlockedReports();
-    if (list.indexOf(rid) < 0) list.push(rid);
-    try { localStorage.setItem('SanVIST_unlocked_reports', JSON.stringify(list)); } catch (e) {}
+    if (rid && unlockedReports.indexOf(rid) < 0) unlockedReports.push(rid);
 }
 
 
@@ -440,10 +507,13 @@ function isPaidReport(key, scope) {
     return PAID_REPORTS.indexOf(key + '|' + scope) > -1;
 }
 
+/* 权益标识：不出现「订阅 / 付费」字样，统一表述为「专业版」权益 */
 function payBadge(rep) {
-    if (isUnlocked(rep.key + '|' + rep.scope)) return '';
     if (!isPaidReport(rep.key, rep.scope)) return '';
-    return '<span class="rc-pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>订阅</span>';
+    if (isUnlocked(rep.key + '|' + rep.scope)) {
+        return '<span class="rc-pay unlocked">已解锁</span>';
+    }
+    return '<span class="rc-pay">专业版</span>';
 }
 
 function renderCard(rep) {
@@ -555,65 +625,10 @@ function openReportByKey(key, scope, name) {
     }
     showToast('正在打开《' + (name || '报表') + '》（演示）');
 }
-/* ===== 全局折扣联动（0 折 = 免费） ===== */
-function getGlobalDiscountConfig() {
-    var cfg = { enabled: true, low: 0, high: 0 };
-    try {
-        var raw = null; // 固定 0 折：折扣后 $0 免费开通
-        if (raw) {
-            var c = JSON.parse(raw);
-            if (c) {
-                cfg.enabled = c.enabled !== false;
-                if (c.low !== undefined && c.low !== null) cfg.low = Number(c.low);
-                if (c.high !== undefined && c.high !== null) cfg.high = Number(c.high);
-            }
-        }
-    } catch (e) {}
-    return cfg;
-}
+/* 2026-11-30 合规改造：移除价格 / 折扣 / 金额计算，体验资格由账号权益直接发放 */
 
-function getPaywallPricing(basePrice) {
-    var cfg = getGlobalDiscountConfig();
-    if (!cfg.enabled) return { free: false, rate: 10, price: basePrice };
-    var low = cfg.low, high = cfg.high;
-    if (!isFinite(low)) low = 8.0;
-    if (!isFinite(high)) high = 8.9;
-    if (high <= 0) return { free: true, rate: 0, price: 0 };
-    if (low < 0) low = 0;
-    if (high > 10) high = 10;
-    var rate = parseFloat(sessionStorage.getItem('SanVIST_session_discount'));
-    if (!(rate >= low && rate <= high)) {
-        rate = Math.round((low + Math.random() * (high - low)) * 10) / 10;
-        try { sessionStorage.setItem('SanVIST_session_discount', String(rate)); } catch (e) {}
-    }
-    return { free: false, rate: rate, price: Math.round(basePrice * rate / 10) };
-}
-
-function renderPaywallPricing() {
-    var p = getPaywallPricing(756);
-    var free = p.free;
-    document.getElementById('pw-badge-text').textContent = '部分功能需开通';
-    document.getElementById('pw-offer-name').textContent = '订阅权益';
-    document.getElementById('pw-save-pill').textContent = free ? '当前免费' : ('立省 ' + Math.round((10 - p.rate) * 10) + '%');
-    document.getElementById('pw-cur').style.display = free ? 'inline' : 'none';
-    document.getElementById('pw-num').textContent = free ? '0' : p.price;
-    document.getElementById('pw-per').textContent = free ? '' : '/年';
-    document.getElementById('pw-strike').style.display = 'none';
-    document.getElementById('pw-strike').textContent = '$756';
-    document.getElementById('pw-note').textContent = free
-        ? '本次升级有效期 1 个月'
-        : '折后价 · 12 个月全功能 · 到期提醒续费';
-    document.getElementById('pw-cta').textContent = free ? '升级' : ('升级 · $' + p.price);
-}
-
-/* 打开付费弹窗，标题带入当前报表名 */
+/* 打开专业版体验弹窗（只做权益发放，不涉及任何价格与支付） */
 function openPaywall(name) {
-    renderPaywallPricing();
-    var _p = String(pendingReportId || '').split('|');
-    var _rank = _p.length === 2 ? reportRank(_p[0], _p[1]) : 1;
-    if (_rank > 0) {
-        document.getElementById('pw-badge-text').textContent = '需开通后查看';
-    }
     var el = document.getElementById('report-paywall');
     el.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
@@ -624,22 +639,47 @@ function closePaywall() {
     document.body.style.overflow = '';
 }
 
-/* 演示：开通后关闭弹窗并提示 */
-function pwUpgrade() {
-    unlockReport(pendingReportId);
+/* 开启体验：直接把专业版权益发给当前账号，不跳转任何支付 / 结算页 */
+function activateTrial() {
+    unlockAllReports();
     closePaywall();
     renderAll();
-    /* 开通成功后跳转支付成功页 */
-    window.location.href = '支付成功.html';
+    showTrialSuccess();
+}
+
+/* ===== 体验开通成功弹窗：只有版本 / 生效 / 到期 / 状态 ===== */
+var TRIAL_DAYS = 30;
+function fmtDate(d) {
+    var m = ('0' + (d.getMonth() + 1)).slice(-2);
+    var day = ('0' + d.getDate()).slice(-2);
+    return d.getFullYear() + '-' + m + '-' + day;
+}
+function showTrialSuccess() {
+    var today = new Date();
+    var end = new Date(today.getFullYear(), today.getMonth(), today.getDate() + TRIAL_DAYS);
+    document.getElementById('ts-start').textContent = fmtDate(today);
+    document.getElementById('ts-end').textContent = fmtDate(end);
+    document.getElementById('trial-success').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+function closeTrialSuccess() {
+    document.getElementById('trial-success').classList.add('hidden');
+    document.body.style.overflow = '';
 }
 
 /* 点击遮罩关闭 */
 document.getElementById('report-paywall').addEventListener('click', function (e) {
     if (e.target === this) closePaywall();
 });
+document.getElementById('trial-success').addEventListener('click', function (e) {
+    if (e.target === this) closeTrialSuccess();
+});
 /* ESC 关闭 */
 document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closePaywall();
+    if (e.key !== 'Escape') return;
+    var ts = document.getElementById('trial-success');
+    if (ts && !ts.classList.contains('hidden')) { closeTrialSuccess(); return; }
+    closePaywall();
 });
 
 /* 返回上一页（无历史记录时只提示一下） */

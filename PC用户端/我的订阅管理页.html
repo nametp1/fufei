@@ -232,29 +232,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
 .consume-table th:last-child{border-radius:0 8px 8px 0}
 .consume-table td{padding:10px;border-bottom:1px solid var(--border-light);color:var(--text-primary);white-space:nowrap}
 .consume-table td.muted{color:var(--text-secondary)}
-.refund-link{color:var(--primary);cursor:pointer;font-weight:500}
-.refund-link:hover{text-decoration:underline}
 .status-tag{display:inline-block;padding:2px 10px;font-size:11px;font-weight:500;border-radius:10px;color:var(--text-secondary);background:var(--border-light)}
 .status-tag.ok{color:var(--success);background:var(--success-light)}
 .status-tag.warn{color:var(--warning);background:var(--warning-light)}
-/* 退款申请弹窗 */
-.rf-order{background:#F8FAFC;border:1px solid var(--border-light);border-radius:10px;padding:14px 16px;margin-bottom:14px}
-.rf-oid{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.5px;color:var(--text-secondary);background:var(--border-light);border-radius:6px;padding:2px 10px;margin-bottom:10px}
-.rf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
-.rf-cell-label{display:block;font-size:11px;color:var(--text-muted);margin-bottom:2px}
-.rf-cell-value{font-size:13px;color:var(--text-primary);font-weight:500}
-.rf-est{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--success);background:var(--success-light);border-radius:10px;padding:14px 16px;margin-bottom:14px}
-.rf-est-label{font-size:13px;font-weight:600;color:#067647}
-.rf-est-rule{font-size:11px;color:#067647;opacity:.85;margin-top:2px}
-.rf-est-value{font-size:24px;font-weight:700;color:#067647}
-.rf-reasons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.rf-reason{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:var(--radius-sm,8px);padding:10px 12px;font-size:13px;color:var(--text-primary);cursor:pointer;transition:all .15s}
-.rf-reason:hover{border-color:var(--primary)}
-.rf-reason:has(input:checked){border-color:var(--primary);background:var(--primary-light);color:var(--primary);font-weight:500}
-.rf-reason input{accent-color:var(--primary);margin:0}
-.rf-rule{font-size:11px;color:var(--text-muted);line-height:1.7;background:var(--border-light);border-radius:8px;padding:10px 12px}
-.refund-note{width:100%;padding:10px 12px;font-size:13px;border:1px solid var(--border);border-radius:var(--radius-sm,8px);font-family:inherit;resize:vertical}
-
 /* 免费版权益 */
 .benefit-item{display:flex;align-items:flex-start;gap:8px;padding:8px 0;font-size:13px;color:var(--text-primary)}
 .benefit-item+.benefit-item{border-top:1px solid var(--border-light)}
@@ -307,25 +287,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
   font-size:11.5px;font-weight:600;margin-bottom:14px}
 #ms-paywall .ms-title{font-size:20px;font-weight:700;color:#101828;letter-spacing:-.2px}
 #ms-paywall .ms-desc{margin-top:8px;font-size:13px;color:#667085;line-height:1.7}
-#ms-paywall .ms-price{display:flex;align-items:flex-end;gap:8px;margin-top:18px}
-#ms-paywall .ms-amount{font-size:34px;font-weight:700;color:var(--primary);line-height:1}
-#ms-paywall .ms-pill{font-size:11.5px;color:#067647;background:#ECFDF3;border-radius:6px;padding:2px 8px;margin-bottom:4px}
-#ms-paywall .ms-note{margin-top:8px;font-size:12px;color:#98A2B3}
+#ms-paywall .ms-period{margin-top:18px;font-size:14px;color:#475467}
+#ms-paywall .ms-period b{font-size:16px;font-weight:700;color:#101828}
+#ms-paywall .ms-note{margin-top:6px;font-size:12px;color:#98A2B3}
 #ms-paywall .ms-feats{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
 #ms-paywall .ms-feats li{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#475467}
 #ms-paywall .ms-feats svg{width:14px;height:14px;color:#12B76A;flex-shrink:0}
 #ms-paywall .ms-cta{width:100%;margin-top:22px;height:44px;border:none;border-radius:12px;
   background:linear-gradient(90deg,#2F80ED,#6FA8F5);color:#fff;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
 #ms-paywall .ms-cta:hover{filter:brightness(.96)}
-#ms-paywall .ms-legal{margin:10px 0 0;font-size:11px;line-height:1.7;color:#98A2B3;text-align:center}
-#ms-paywall .ms-legal a{color:var(--primary,#2F80ED);text-decoration:none}
 #ms-paywall .ms-later{display:block;width:100%;margin-top:10px;border:none;background:none;color:#98A2B3;
   font-family:inherit;font-size:13px;cursor:pointer}
 #ms-paywall .ms-close{position:absolute;top:12px;right:12px;width:28px;height:28px;border:none;border-radius:50%;
   background:none;color:#98A2B3;font-size:18px;line-height:1;cursor:pointer}
 #ms-paywall .ms-close:hover{background:#F2F4F7;color:#475467}
 
-/* 支付成功弹窗 */
+/* 体验开通成功弹窗 */
 #ms-success{position:fixed;inset:0;z-index:950;display:none;align-items:center;justify-content:center;
   background:rgba(15,23,42,.45);backdrop-filter:blur(2px);padding:32px 24px;overflow-y:auto}
 #ms-success.open{display:flex}
@@ -450,7 +427,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
         </svg>
       </div>
       <div class="sub-empty-title">暂无生效中的订阅</div>
-      <div class="sub-empty-desc">当前没有生效中的订阅。部分报表、考勤等模块需开通后使用，基础功能不受影响。</div>
+      <div class="sub-empty-desc">当前没有生效中的订阅。部分报表需开通后使用，基础功能不受影响。</div>
       <button class="sub-empty-btn" onclick="openMsPaywall()">立即开通</button>
     </div>
 
@@ -460,7 +437,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
         <div class="sub-plan-title" id="sub-plan-title">专业版</div>
         <div class="sub-plan-badge">
           <span class="status-dot"></span>
-          <span class="sub-plan-name" id="status-badge-text">生效中</span>
+          <span class="sub-plan-name" id="status-badge-text">已生效</span>
         </div>
       </div>
       <div class="sub-footer">
@@ -470,10 +447,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
       <button class="sub-renew-btn" id="sub-renew-btn" style="display:none" onclick="openMsPaywall()">立即开通</button>
     </div>
 
-    <!-- 消费记录（已订阅，含退款申请入口） -->
+    <!-- 消费记录（已订阅） -->
     <div class="card" style="margin-bottom:16px" id="sub-consume-card">
       <div class="card-header">
-        <div class="card-title">消费记录</div>
+        <div class="card-title">订阅记录</div>
       </div>
       <div class="card-body" style="padding-top:12px">
         <table class="consume-table">
@@ -496,7 +473,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
             <span class="faq-q-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
           </div>
           <div class="faq-a">
-            <p class="faq-a-text">只有少量报表和考勤等模块需要开通订阅，其余功能无需开通。</p>
+            <p class="faq-a-text">只有少量报表需要开通订阅，其余功能无需开通。</p>
           </div>
         </div>
         <div class="faq-item" onclick="toggleFaq(this)">
@@ -505,16 +482,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
             <span class="faq-q-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
           </div>
           <div class="faq-a">
-            <p class="faq-a-text">可以。未开通仅影响少量报表与考勤模块，其他页面和功能不受限制，也不会影响已有数据。</p>
+            <p class="faq-a-text">可以。未开通仅影响少量报表，其他页面和功能不受限制，也不会影响已有数据。</p>
           </div>
         </div>
         <div class="faq-item" onclick="toggleFaq(this)">
           <div class="faq-q">
-            <span class="faq-q-text">如何付款？支持哪些币种？</span>
+            <span class="faq-q-text">体验到期后会自动扣费吗？</span>
             <span class="faq-q-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
           </div>
           <div class="faq-a">
-            <p class="faq-a-text">本期全部免费开通，无需付款。开通后在有效期内可使用对应模块，到期可再次免费开通。</p>
+            <p class="faq-a-text">不会。体验期内不产生任何费用，也无需绑定支付方式；到期后自动回到基础版。</p>
           </div>
         </div>
       </div>
@@ -556,7 +533,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
         </div>
         <div class="benefit-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          部分报表与考勤等模块需开通
+          部分报表需开通
         </div>
         <div class="benefit-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -689,58 +666,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
     <div class="modal-footer">
       <button class="btn btn-outline" onclick="closeModal('renew-modal')">取消</button>
       <button class="btn btn-primary btn-lg" onclick="doRenew()">确认续费</button>
-    </div>
-  </div>
-</div>
-
-<!-- Refund Apply Modal -->
-<div class="modal-overlay" id="refund-modal">
-  <div class="modal sm">
-    <div class="modal-header">
-      <div class="modal-title">申请退款</div>
-      <button class="modal-close" onclick="closeModal('refund-modal')">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="modal-body">
-      <div class="rf-order">
-        <span class="rf-oid" id="refund-oid">—</span>
-        <div class="rf-grid">
-          <div><span class="rf-cell-label">订阅内容</span><b class="rf-cell-value" id="refund-item">—</b></div>
-          <div><span class="rf-cell-label">支付金额</span><b class="rf-cell-value" id="refund-amount">—</b></div>
-          <div><span class="rf-cell-label">支付方式</span><span class="rf-cell-value" id="refund-pay">—</span></div>
-          <div><span class="rf-cell-label">服务使用</span><span class="rf-cell-value" id="refund-used">—</span></div>
-        </div>
-      </div>
-
-      <div class="rf-est">
-        <div>
-          <div class="rf-est-label">预计可退金额</div>
-          <div class="rf-est-rule" id="refund-est-rule">—</div>
-        </div>
-        <div class="rf-est-value" id="refund-est">—</div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">退款原因 *</label>
-        <div class="rf-reasons">
-          <label class="rf-reason"><input type="radio" name="refund-reason" checked>误购 / 非本人操作</label>
-          <label class="rf-reason"><input type="radio" name="refund-reason">重复支付</label>
-          <label class="rf-reason"><input type="radio" name="refund-reason">功能与预期不符</label>
-          <label class="rf-reason"><input type="radio" name="refund-reason">其他原因</label>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">补充说明</label>
-        <textarea class="refund-note" id="refund-note" rows="3" placeholder="可补充退款说明（选填）"></textarea>
-      </div>
-
-      <div class="rf-rule">退款将原路退回，5-10 个工作日到账；退款通过后，对应订阅权益将按规则回收。</div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-outline" onclick="closeModal('refund-modal')">取消</button>
-      <button class="btn btn-primary" onclick="submitRefund()">提交申请</button>
     </div>
   </div>
 </div>
@@ -920,20 +845,16 @@ function showToast(msg) {
   c.appendChild(t); setTimeout(() => t.remove(), 3000);
 }
 
-/* ===== 消费记录（已订阅态，status: paid 已支付 / refunding 退款审核中 / refunded 已退款 / done 已完成） ===== */
+/* ===== 订阅记录（全部为免费开通，状态均为已生效） ===== */
 const CONSUME_RECORDS = [
       { oid: 'SUB-20261122-014', date: '2026-11-22 10:00', item: '专业版 · 1个月', amount: 0, pay: '免费开通', status: 'done', totalDays: 30, usedDays: 1 },
-      { oid: 'SUB-20261020-2213', date: '2026-10-20 14:32', item: '专业版 · 1个月', amount: 299, pay: '在线支付', status: 'paid', totalDays: 30, usedDays: 30 },
-      { oid: 'SUB-20260920-1908', date: '2026-09-20 09:18', item: '专业版 · 3个月', amount: 756, pay: '在线支付', status: 'done', totalDays: 90, usedDays: 90 },
-      { oid: 'SUB-20260818-1587', date: '2026-08-18 16:05', item: '专业版 · 1个月', amount: 299, pay: '在线支付', status: 'refunded', totalDays: 30, usedDays: 12 },
-      { oid: 'SUB-20260715-1024', date: '2026-07-15 11:24', item: '专业版 · 3个月', amount: 756, pay: '在线支付', status: 'done', totalDays: 90, usedDays: 90 }
+      { oid: 'SUB-20261020-2213', date: '2026-10-20 14:32', item: '专业版 · 1个月', amount: 0, pay: '免费开通', status: 'done', totalDays: 30, usedDays: 30 },
+      { oid: 'SUB-20260920-1908', date: '2026-09-20 09:18', item: '专业版 · 3个月', amount: 0, pay: '免费开通', status: 'done', totalDays: 90, usedDays: 90 },
+      { oid: 'SUB-20260715-1024', date: '2026-07-15 11:24', item: '专业版 · 3个月', amount: 0, pay: '免费开通', status: 'done', totalDays: 90, usedDays: 90 }
     ];
 
 function consumeStatusTag(status) {
-  if (status === 'paid') return '<span class="status-tag ok">已支付</span>';
-  if (status === 'refunding') return '<span class="status-tag warn">退款审核中</span>';
-  if (status === 'refunded') return '<span class="status-tag">已退款</span>';
-  return '<span class="status-tag">已完成</span>';
+  return '<span class="status-tag ok">已生效</span>';
 }
 
 let consumeShown = 3;
@@ -947,7 +868,6 @@ function renderConsume() {
   const rows = CONSUME_RECORDS.slice(0, consumeShown);
   document.getElementById('consume-tbody').innerHTML = rows.map(function (r) {
     let op = '<span class="muted" style="color:var(--text-muted)">—</span>';
-    if (r.status === 'refunding') op = '<span class="muted" style="color:var(--text-muted)">审核中</span>';
     return '<tr>'
       + '<td class="muted">' + r.date + '</td>'
       + '<td>' + r.item + '</td>'
@@ -956,40 +876,10 @@ function renderConsume() {
       + '<td class="muted">' + r.oid + '</td>'
       + '<td>' + op + '</td>'
       + '</tr>';
-  }).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px 0">暂无消费记录</td></tr>';
+  }).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px 0">暂无订阅记录</td></tr>';
 
   var more = document.getElementById('consume-more');
   if (more) more.style.display = CONSUME_RECORDS.length > consumeShown ? 'block' : 'none';
-}
-
-function openRefund(oid) {
-  const r = CONSUME_RECORDS.find(x => x.oid === oid);
-  if (!r) return;
-  document.getElementById('refund-oid').textContent = r.oid;
-  document.getElementById('refund-item').textContent = r.item;
-  document.getElementById('refund-pay').textContent = r.pay;
-  document.getElementById('refund-amount').textContent = '¥' + r.amount.toFixed(2);
-  document.getElementById('refund-used').textContent = '服务周期 ' + r.totalDays + ' 天 · 已使用 ' + r.usedDays + ' 天';
-  // 预计可退金额：7 天内无理由全额；超 7 天按剩余时长比例
-  const refundable = r.usedDays <= 7
-    ? r.amount
-    : Math.round(r.amount * (r.totalDays - r.usedDays) / r.totalDays * 100) / 100;
-  document.getElementById('refund-est').textContent = '¥' + refundable.toFixed(2);
-  document.getElementById('refund-est-rule').textContent = r.usedDays <= 7
-    ? '支付后 7 天内申请，可全额退款'
-    : '超 7 天，按剩余时长比例计算（' + (r.totalDays - r.usedDays) + '/' + r.totalDays + ' 天）';
-  openModal('refund-modal');
-}
-
-function submitRefund() {
-  const checked = document.querySelector('input[name="refund-reason"]:checked');
-  if (!checked) { showToast('请选择退款原因'); return; }
-  const oid = document.getElementById('refund-oid').textContent;
-  const r = CONSUME_RECORDS.find(x => x.oid === oid);
-  if (r) r.status = 'refunding';
-  closeModal('refund-modal');
-  renderConsume();
-  showToast('退款申请已提交，我们将在 1-3 个工作日内完成审核');
 }
 
 /* ===== 状态演示切换：未订阅 / 已订阅 / 已过期 ===== */
@@ -1026,7 +916,7 @@ function setSubState(mode) {
     se.textContent = '已到期';
     se.style.color = 'var(--text-muted)';
   } else {
-    document.getElementById('status-badge-text').textContent = '生效中';
+    document.getElementById('status-badge-text').textContent = '已生效';
     var cdAct = document.getElementById('status-countdown');
     cdAct.style.display = '';
     cdAct.textContent = '剩余 ' + PLAN.remain + ' 天';
@@ -1039,6 +929,8 @@ function setSubState(mode) {
   document.getElementById('tab-none').classList.toggle('active', isNone);
   document.getElementById('tab-active').classList.toggle('active', mode === 'active');
   document.getElementById('tab-expired').classList.toggle('active', isExpired);
+  /* 切换状态后补渲染记录，避免「未订阅 → 已订阅」时表格为空 */
+  try { renderConsume(); } catch (e) {}
 }
 
 /* ===== 初始化：日期 / 概览 ===== */
@@ -1071,7 +963,7 @@ function setSubState(mode) {
 })();
 
 
-    /* ===== 开通 / 支付成功弹窗 ===== */
+    /* ===== 体验开通 / 成功弹窗 ===== */
     function openMsPaywall() {
       document.getElementById('ms-paywall').classList.add('open');
       document.body.style.overflow = 'hidden';
@@ -1083,12 +975,12 @@ function setSubState(mode) {
     function msUpgrade() {
       closeMsPaywall();
       var today = new Date();
-      var renew = new Date(today.getFullYear(), today.getMonth() + 1, today.getDate());
+      var end = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30);
       var fmt = function (d) {
         return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
       };
       document.getElementById('ms-start').textContent = fmt(today);
-      document.getElementById('ms-renew').textContent = fmt(renew);
+      document.getElementById('ms-end').textContent = fmt(end);
       document.getElementById('ms-success').classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -1126,48 +1018,39 @@ function setSubState(mode) {
   </script>
 
 
-<!-- 开通弹窗 -->
+<!-- 专业版体验开通弹窗（无价格 / 无金额 / 无交易动作） -->
 <div id="ms-paywall">
   <div class="ms-card">
     <button class="ms-close" onclick="closeMsPaywall()" aria-label="关闭">×</button>
-    <span class="ms-badge">部分功能需开通</span>
-    <div class="ms-title">开通订阅，解锁更多模块</div>
-    <div class="ms-desc">订阅包含部分报表、考勤等模块，开通后即可使用；基础功能不受影响。</div>
-    <div class="ms-price">
-      <span class="ms-amount">$0</span>
-      <span class="ms-pill">限时免费</span>
-    </div>
-    <div class="ms-note">本次升级有效期 1 个月</div>
+    <span class="ms-badge">专业版体验</span>
+    <div class="ms-title">开启专业版体验</div>
+    <div class="ms-desc">公测期间全部功能开放体验，专业版报表均可直接使用，基础功能不受影响。</div>
+    <div class="ms-period">体验期 <b>30 天</b></div>
+    <div class="ms-note">体验期内功能与专业版一致，到期后回到基础版</div>
     <ul class="ms-feats">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>全部付费报表</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>考勤等增值模块</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>全部专业版报表</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>历史区间与导出</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>基础功能不受影响</li>
     </ul>
-    <button class="ms-cta" onclick="msUpgrade()">升级</button>
-    <p class="ms-legal">订阅即表示你同意<a href="商业条款.html" target="_blank">《商业条款》</a>和<a href="用户协议.html" target="_blank">《用户协议》</a>，并授权我们保存你的付款方式并通过该方式扣款。</p>
+    <button class="ms-cta" onclick="msUpgrade()">立即开启体验</button>
     <button class="ms-later" onclick="closeMsPaywall()">暂时关闭</button>
   </div>
 </div>
 
-<!-- 支付成功弹窗 -->
+<!-- 体验开通成功弹窗（无任何费用明细） -->
 <div id="ms-success">
   <div class="ms-card">
     <div class="ms-check">
       <svg viewBox="0 0 52 52"><path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M14 27l8 8 16-16"/></svg>
     </div>
-    <div class="ms-title">订阅成功！</div>
-    <div class="ms-sub">您的专业版订阅已开通</div>
+    <div class="ms-title">体验已开启</div>
+    <div class="ms-sub">您的专业版体验资格已生效</div>
 
     <div class="ms-receipt">
-      <div class="ms-row"><span class="ms-label">订阅周期</span><span class="ms-value">1 个月</span></div>
+      <div class="ms-row"><span class="ms-label">体验版本</span><span class="ms-value">专业版</span></div>
       <div class="ms-row"><span class="ms-label">生效日期</span><span class="ms-value" id="ms-start">—</span></div>
-      <div class="ms-row"><span class="ms-label">订阅状态</span><span class="ms-value" style="color:#067647;font-weight:600">生效中</span></div>
-      <div class="ms-row"><span class="ms-label">下次续费</span><span class="ms-value" id="ms-renew">—</span></div>
-      <div class="ms-row"><span class="ms-label">订阅套餐价格</span><span class="ms-value">$19.90</span></div>
-      <div class="ms-row"><span class="ms-label">折扣比例</span><span class="ms-value">100%</span></div>
-      <div class="ms-row"><span class="ms-label">优惠金额</span><span class="ms-value saving">-$19.90</span></div>
-      <div class="ms-row total"><span class="ms-label">实付金额（含税）</span><span class="ms-value amount">$0.00</span></div>
+      <div class="ms-row"><span class="ms-label">有效期至</span><span class="ms-value" id="ms-end">—</span></div>
+      <div class="ms-row"><span class="ms-label">当前状态</span><span class="ms-value" style="color:#067647;font-weight:600">生效中</span></div>
     </div>
 
     <button class="ms-btn" onclick="closeMsSuccess()">开始使用</button>
