@@ -1336,6 +1336,9 @@
         font-family: inherit; font-size: 12.5px; color: #a7abb8; cursor: pointer;
     }
     .pw-later:hover { color: #5a6472 }
+    .pw-terms { margin: 12px 0 0; font-size: 11.5px; line-height: 1.65; color: #98A2B3; text-align: left; }
+    .pw-terms a { color: #5a6472; font-weight: 600; text-decoration: none; }
+    .pw-terms a:hover { color: #2F80ED; text-decoration: underline; }
 
     /* ================= 体验开通成功弹窗（无任何费用信息） ================= */
     .trial-success-overlay {
@@ -1653,6 +1656,7 @@
             <button class="pw-cta" id="pw-cta" onclick="activateTrial()">立即开启体验</button>
         </div>
 
+        <p class="pw-terms">订阅即表示你同意我们的<a href="使用条款.html">《使用条款》</a>和<a href="用户协议.html">《用户协议》</a>，已阅读我们的<a href="隐私协议.html">《隐私政策》</a>，并授权 SanVIST 保存你的付款方式并通过该方式扣款。</p>
         <button class="pw-later" onclick="closePaywall()">暂时关闭</button>
     </div>
 

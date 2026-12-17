@@ -390,6 +390,11 @@ tr.row-total td{font-weight:700;background:#F4FBFC;border-top:2px solid var(--pr
 #fleet-report-modal .fr-chip:hover{border-color:#F0AFAF;color:#226884}
 #fleet-report-modal .fr-chip.on{border-color:#24839B;background:rgba(41,190,206,.06);color:#226884;font-weight:600;box-shadow:0 0 0 2px rgba(41,190,206,.06) inset}
 #fleet-report-modal .fr-chip.sm{min-width:58px;height:26px;font-size:12px}
+#fleet-report-modal .fr-pager{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid #F1F4F9}
+#fleet-report-modal .fr-page-info{flex:1;font-size:12px;color:#94A3B8}
+#fleet-report-modal .fr-page-btn{height:26px;padding:0 12px;border:1px solid #E2E8F0;border-radius:6px;background:#FFF;color:#475569;font:inherit;font-size:12px;cursor:pointer;transition:.15s}
+#fleet-report-modal .fr-page-btn:hover:not(:disabled){border-color:#24839B;color:#226884}
+#fleet-report-modal .fr-page-btn:disabled{opacity:.4;cursor:not-allowed}
 #fleet-report-modal .fr-bulkbar{display:none;align-items:center;gap:8px;margin:0 -2px;padding:10px 2px;border-top:1px solid #F1F4F9;background:#FFF}
 #fleet-report-modal .fr-bulkbar.show{display:flex}
 #fleet-report-modal .fr-bulk-label{font-size:12px;color:#94A3B8}
@@ -891,8 +896,8 @@ tr.row-total td{font-weight:700;background:#F4FBFC;border-top:2px solid var(--pr
     <div class="modal-body" style="padding-top:0">
       <div class="fr-toolbar">
         <input class="form-input" id="fr-kw" placeholder="搜索名称 / ID" style="width:220px;height:32px"
-               oninput="renderFleetReports()">
-        <select class="form-input" id="fr-scope" style="width:120px;height:32px" onchange="renderFleetReports()">
+               oninput="FLEET_PAGE=1;renderFleetReports()">
+        <select class="form-input" id="fr-scope" style="width:120px;height:32px" onchange="FLEET_PAGE=1;renderFleetReports()">
           <option value="">全部口径</option>
           <option value="机群">机群</option>
           <option value="单机">单机</option>
@@ -912,12 +917,16 @@ tr.row-total td{font-weight:700;background:#F4FBFC;border-top:2px solid var(--pr
           <tbody id="fr-tbody"></tbody>
         </table>
       </div>
+      <div class="fr-pager" id="fr-pager">
+        <span class="fr-page-info" id="fr-page-info">第 1 / 1 页</span>
+        <button type="button" class="fr-page-btn" id="fr-prev" onclick="fleetGoto(-1)">上一页</button>
+        <button type="button" class="fr-page-btn" id="fr-next" onclick="fleetGoto(1)">下一页</button>
+      </div>
       <div class="fr-bulkbar" id="fr-bulkbar">
         <span class="fr-sel">已选 <b id="fr-sel-count">0</b> 项</span>
         <span class="fr-bulk-label">设为</span>
         <button type="button" class="fr-chip sm" data-p="0" onclick="toggleBulkChip(this)">免费版</button>
         <button type="button" class="fr-chip sm" data-p="1" onclick="toggleBulkChip(this)">专业版</button>
-        <button type="button" class="fr-chip sm" data-p="2" onclick="toggleBulkChip(this)">企业版</button>
         <button class="btn btn-sm btn-primary" onclick="applyFleetBulk()">应用</button>
         <button class="btn btn-sm btn-outline" onclick="clearFleetSelection()">清空</button>
       </div>
@@ -1772,7 +1781,6 @@ function renderReportPerm() {
       + '<td><div class="td-actions">'
       + '<button class="btn btn-sm btn-outline" onclick="openModuleEdit(\'' + m.key + '\')">编辑</button>'
       + '<button class="btn btn-sm btn-outline" onclick="openPerm(\'' + m.key + '\')">权限</button>'
-      + '<button class="btn btn-sm btn-outline" style="color:var(--error)" onclick="rpDeleteModule(\'' + m.key + '\')">删除</button>'
       + '</div></td>'
       + '</tr>';
   }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:32px 0">无匹配模块</td></tr>';
@@ -1841,6 +1849,7 @@ function fleetSave() {
 function openPerm(key) {
   CUR_KEY = key || 'fleet_report';
   FLEET_SELECTED = {};
+  FLEET_PAGE = 1;
   fleetLoad();
   renderFleetReports();
   var m = MODULE_PERMS.filter(function (x) { return x.key === CUR_KEY; })[0];
@@ -1862,6 +1871,9 @@ function fleetName(r) {
 }
 
 var FLEET_SELECTED = {};
+var FLEET_PAGE = 1;
+var FLEET_PAGE_SIZE = 5;
+var VISIBLE_PLANS = [0, 1];   /* 权限弹窗仅开放免费版 / 专业版，企业版不展示 */
 
 function fleetFiltered() {
   var kw = (document.getElementById('fr-kw').value || '').trim().toLowerCase();
@@ -1875,14 +1887,31 @@ function fleetFiltered() {
   });
 }
 
+function fleetPaged() {
+  var list = fleetFiltered();
+  var pages = Math.max(1, Math.ceil(list.length / FLEET_PAGE_SIZE));
+  if (FLEET_PAGE > pages) FLEET_PAGE = pages;
+  if (FLEET_PAGE < 1) FLEET_PAGE = 1;
+  var start = (FLEET_PAGE - 1) * FLEET_PAGE_SIZE;
+  return { list: list.slice(start, start + FLEET_PAGE_SIZE), pages: pages, total: list.length };
+}
+
+function fleetGoto(step) {
+  var pages = Math.max(1, Math.ceil(fleetFiltered().length / FLEET_PAGE_SIZE));
+  FLEET_PAGE = Math.min(pages, Math.max(1, FLEET_PAGE + step));
+  renderFleetReports();
+}
+
 function renderFleetReports() {
   var tbody = document.getElementById('fr-tbody');
   if (!tbody) return;
-  var list = fleetFiltered();
+  var page = fleetPaged();
+  var list = page.list;
 
   tbody.innerHTML = list.length ? list.map(function (x) {
     var r = x.r, i = x.i;
-    var boxes = PLAN_NAMES.map(function (name, p) {
+    var boxes = VISIBLE_PLANS.map(function (p) {
+      var name = rpRankLabel(p);
       var on = (r.plans || []).indexOf(p) > -1;
       return '<button type="button" class="fr-chip' + (on ? ' on' : '') + '" data-p="' + p + '" onclick="toggleFleetChip(this,' + i + ',' + p + ')">' + name + '</button>';
     }).join('');
@@ -1895,6 +1924,13 @@ function renderFleetReports() {
       + '</tr>';
   }).join('') : '<tr><td colspan="' + (CUR_KEY === 'fleet_report' ? 4 : 3) + '" class="fr-empty">没有匹配的数据</td></tr>';
 
+  var info = document.getElementById('fr-page-info');
+  if (info) info.textContent = '第 ' + FLEET_PAGE + ' / ' + page.pages + ' 页';
+  var prev = document.getElementById('fr-prev');
+  var next = document.getElementById('fr-next');
+  if (prev) prev.disabled = FLEET_PAGE <= 1;
+  if (next) next.disabled = FLEET_PAGE >= page.pages;
+
   updateFleetSelected();
 }
 
@@ -1905,7 +1941,7 @@ function toggleFleetRow(cb) {
 }
 
 function toggleFleetAll(cb) {
-  fleetFiltered().forEach(function (x) {
+  fleetPaged().list.forEach(function (x) {
     if (cb.checked) FLEET_SELECTED[x.r.key] = true;
     else delete FLEET_SELECTED[x.r.key];
   });
@@ -1919,9 +1955,9 @@ function updateFleetSelected() {
   var bar = document.getElementById('fr-bulkbar');
   if (bar) bar.classList.toggle('show', n > 0);
   var total = document.getElementById('fr-total');
-  if (total) total.textContent = '共 ' + fleetFiltered().length + ' 张报表';
+  if (total) total.textContent = '共 ' + fleetPaged().total + (CUR_KEY === 'fleet_report' ? ' 张报表' : ' 项');
   var all = document.getElementById('fr-check-all');
-  var list = fleetFiltered();
+  var list = fleetPaged().list;
   if (all) {
     var allOn = list.length > 0 && list.every(function (x) { return FLEET_SELECTED[x.r.key]; });
     all.checked = allOn;
